@@ -4531,3 +4531,11 @@ a.studio__feature-card--om:hover .studio__om-link { text-decoration: underline; 
     flex-shrink: 0;
     display: block;
 }
+
+/* 일본어: 휴대폰 넘침(keep-all)·PC 메뉴 글자 끊김 고침 (2026-12-02) */
+@media (max-width: 768px) {
+  html:lang(ja) * { word-break: normal !important; line-break: strict; overflow-wrap: break-word; }
+  @supports (word-break: auto-phrase) { html:lang(ja) * { word-break: auto-phrase !important; } }
+}
+html:lang(ja) .nav__links li a, html:lang(ja) .nav__cta-btn { white-space: nowrap; }
+@media (max-width: 1440px) { html:lang(ja) .nav__links { gap: 16px; } }
