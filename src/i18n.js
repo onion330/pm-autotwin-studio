@@ -237,9 +237,9 @@ const translations = {
     'studio.feature.usd.metric.vert': 'Vertices: 488,669 → 150,654 (-69%)',
     'studio.feature.usd.metric.size': 'File Size: 5.84 MB → 2.44 MB (-58%)',
     'studio.feature.usd.metric.time': 'Time: 6.4초',
-    'studio.feature.usd.list1': 'STEP · FBX · OBJ · GLB의 AI 최적화와 동시에 계층 보존 OpenUSD로 출력',
+    'studio.feature.usd.list1': 'STEP · FBX · OBJ · GLB를 최적화하면서 OpenUSD(Beta)로 출력',
     'studio.feature.usd.list2': '서브어셈블리와 파트 이름을 가능한 한 유지하도록 처리',
-    'studio.feature.usd.footnote': '*USD 출력은 현재 Beta 기능이며, 단일 어셈블리 테스트 기준 결과입니다.',
+    'studio.feature.usd.footnote': '*USD 출력은 현재 Beta 기능이며, 단일 어셈블리 테스트 기준 결과입니다. 모델: "Gearmotor for hobby motor 3V" by Ezekiel Hirshhorn (GrabCAD)',
     'studio.usd.badge': 'OpenUSD (Beta)',
   },
 
@@ -477,9 +477,9 @@ const translations = {
     'studio.feature.usd.metric.vert': 'Vertices: 488,669 → 150,654 (-69%)',
     'studio.feature.usd.metric.size': 'File Size: 5.84 MB → 2.44 MB (-58%)',
     'studio.feature.usd.metric.time': 'Time: 6.4s',
-    'studio.feature.usd.list1': 'AI optimization of STEP / FBX / OBJ / GLB with instant OpenUSD schema mapping',
+    'studio.feature.usd.list1': 'STEP / FBX / OBJ / GLB optimization with OpenUSD (Beta) output',
     'studio.feature.usd.list2': 'Subassembly and part names are kept where possible',
-    'studio.feature.usd.footnote': '*USD output is currently a Beta feature, based on a single assembly test.',
+    'studio.feature.usd.footnote': '*USD output is currently a Beta feature, based on a single assembly test. Model: "Gearmotor for hobby motor 3V" by Ezekiel Hirshhorn (GrabCAD)',
     'studio.usd.badge': 'OpenUSD (Beta)',
   },
 
@@ -717,9 +717,9 @@ const translations = {
     'studio.feature.usd.metric.vert': 'Vertices: 488,669 → 150,654 (-69%)',
     'studio.feature.usd.metric.size': 'File Size: 5.84 MB → 2.44 MB (-58%)',
     'studio.feature.usd.metric.time': 'Time: 6.4秒',
-    'studio.feature.usd.list1': 'STEP · FBX · OBJ · GLBのAI最適化と同時に、階層構造を保持したOpenUSDを出力',
+    'studio.feature.usd.list1': 'STEP · FBX · OBJ · GLBを最適化しながら、OpenUSD（Beta）で出力',
     'studio.feature.usd.list2': 'サブアセンブリとパーツ名をできる限り維持',
-    'studio.feature.usd.footnote': '*USD出力は現在ベータ版機能であり、単一アセンブリのテスト基準結果です。',
+    'studio.feature.usd.footnote': '*USD出力は現在ベータ版機能であり、単一アセンブリのテスト基準結果です。モデル: "Gearmotor for hobby motor 3V" by Ezekiel Hirshhorn（GrabCAD）',
     'studio.usd.badge': 'OpenUSD（Beta）',
   }
 };
