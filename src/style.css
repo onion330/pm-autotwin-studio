@@ -4533,6 +4533,7 @@ a.studio__feature-card--om:hover .studio__om-link { text-decoration: underline; 
 }
 
 /* 소개서 v6 (2026-12-02): 계층 트리 세 칸 · 펙 장면 */
+#tree, #peg { position: relative; z-index: 2; background: #050817; } /* 페이지 3D 모델이 글 위로 겹치지 않게 (#evidence와 같은 방식) */
 .v6tree__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 8px; }
 .v6tree__card { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; padding: 22px 22px 18px; }
 .v6tree__card--bad { border-color: rgba(255,45,45,0.35); }
