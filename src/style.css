@@ -4547,5 +4547,7 @@ a.studio__feature-card--om:hover .studio__om-link { text-decoration: underline; 
 .v6tree__note { font-size: 13px; color: var(--text-secondary); line-height: 1.6; margin: 0; }
 .v6__foot { font-size: 12px; color: var(--text-muted); line-height: 1.6; margin-top: 14px; }
 .v6peg__fig { margin: 8px 0 0; }
-.v6peg__fig img { display: block; width: 100%; height: auto; border-radius: 16px; border: 1px solid rgba(255,255,255,0.1); }
+.v6peg__fig { position: relative; }
+.v6peg__video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #0b0f14; border-radius: 16px; border: 1px solid rgba(255,255,255,0.1); }
+.v6peg__tag { position: absolute; top: 12px; right: 12px; font-size: 12px; color: #fff; background: rgba(0,0,0,0.6); padding: 4px 10px; border-radius: 999px; pointer-events: none; }
 @media (max-width: 900px) { .v6tree__grid { grid-template-columns: 1fr; } }

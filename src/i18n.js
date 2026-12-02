@@ -56,7 +56,9 @@ const translations = {
     "tree.foot": "트리 이름은 이해를 돕는 예시입니다. 100%: 공개 SO-ARM100 로봇 팔 STEP 조립품(The Robot Studio, Apache-2.0), 60% 감축, PM AutoTwin Studio 웹 v0.9.4, 사내 시험 2026.11.",
     "peg.title": "모양이 틀리면,<br />시뮬레이션 결과도 틀어집니다.",
     "peg.desc": "같은 물리 시뮬레이션 설정(사내 시험)에서 PM AutoTwin 결과는 들어가고, 일반 줄이기 결과는 튕겨 나왔습니다. 구멍 둘레가 깎여 틈이 좁아졌기 때문입니다. 반복하면 차이는 성공률로 나타납니다.",
-    "peg.img": "/peg_ko.jpg",
+    "peg.video": "/peg_loop_ko.mp4",
+    "peg.poster": "/peg_poster_ko.jpg",
+    "peg.tag": "실제 물리 시뮬레이션 녹화 · 10초 반복",
     "peg.alt": "원본·PM AutoTwin·일반 줄이기 결과로 같은 축-구멍 끼우기를 한 장면. 원본과 PM AutoTwin은 들어가고 일반 줄이기는 튕겨 나옴",
     "peg.cond": "사내 시험 · R&D 제작 축-구멍 부품 · 같은 면 수(−85%) · Isaac Sim 4.5(PhysX)",
     'studio.desc': '최적화에서 끝나지 않습니다.<br />무거운 CAD·BIM을 <strong>최적화</strong>하고, 원본과 같은지 <strong>리포트로 확인</strong>하고,<br />변환한 파일을 팀이 검색하고 꺼내 쓰는 <strong>에셋 매니저</strong>까지 이어집니다.',
@@ -294,7 +296,9 @@ const translations = {
     "tree.foot": "Tree names are illustrative. 100%: public SO-ARM100 robot arm STEP assembly (The Robot Studio, Apache-2.0), 60% reduction, PM AutoTwin Studio web v0.9.4, in-house test 2026.11.",
     "peg.title": "Wrong shape,<br />wrong simulation result.",
     "peg.desc": "In the same physics-simulation setup (in-house test), the PM AutoTwin result went in and the generic reduction popped out. The hole edge was shaved off, so the clearance got tighter. Across repeated runs the difference shows up in success rate.",
-    "peg.img": "/peg_en.jpg",
+    "peg.video": "/peg_loop_en.mp4",
+    "peg.poster": "/peg_poster_en.jpg",
+    "peg.tag": "Recorded physics simulation · 10-second loop",
     "peg.alt": "The same peg-in-hole insertion with the original, the PM AutoTwin result and a generic reduction. The original and PM AutoTwin go in; the generic reduction pops out",
     "peg.cond": "In-house test · R&D-made peg-and-hole part · same face count (-85%) · Isaac Sim 4.5 (PhysX)",
     'studio.desc': 'It doesn\'t stop at optimization.<br /><strong>Optimize</strong> heavy CAD and BIM, <strong>check against the original</strong> with a report,<br />and keep going to an <strong>asset manager</strong> your team can search and reuse.',
@@ -532,7 +536,9 @@ const translations = {
     "tree.foot": "ツリーの名前は説明のための例です。100%：公開 SO-ARM100 ロボットアーム STEP アセンブリ（The Robot Studio、Apache-2.0）、60% 削減、PM AutoTwin Studio Web v0.9.4、社内試験 2026.11。",
     "peg.title": "形が違えば、<br />シミュレーション結果も狂います。",
     "peg.desc": "同じ物理シミュレーション設定（社内試験）で、PM AutoTwin の結果は入り、一般的な削減の結果は弾き出されました。穴の縁が削れて、すき間が狭くなったためです。繰り返すと、違いは成功率に表れます。",
-    "peg.img": "/peg_en.jpg",
+    "peg.video": "/peg_loop_en.mp4",
+    "peg.poster": "/peg_poster_en.jpg",
+    "peg.tag": "実際の物理シミュレーションの録画 · 10秒ループ",
     "peg.alt": "原本・PM AutoTwin・一般的な削減の結果で同じ軸と穴のはめ込みを行った場面。原本と PM AutoTwin は入り、一般的な削減は弾き出される",
     "peg.cond": "社内試験 · R&D 製作の軸・穴部品 · 同じ面数（−85%）· Isaac Sim 4.5（PhysX）",
     'studio.desc': '最適化で終わりません。<br />重いCAD・BIMを<strong>最適化</strong>し、原本と同じかを<strong>レポートで確認</strong>し、<br />変換したファイルをチームで検索・再利用する<strong>アセットマネージャー</strong>までつながります。',
@@ -759,7 +765,17 @@ export function setLang(lang) {
     if (v) el.src = v;
     const alt = translations[lang][el.getAttribute('data-i18n-alt')];
     if (alt) el.alt = alt;
+    const poster = translations[lang][el.getAttribute('data-i18n-poster')];
+    if (poster) el.poster = poster;
+    const aria = translations[lang][el.getAttribute('data-i18n-aria')];
+    if (aria) el.setAttribute('aria-label', aria);
   });
+  // 펙 클립: 화면에 보일 때만 재생, 움직임 줄이기 설정이면 포스터만
+  const peg = document.querySelector('.v6peg__video');
+  if (peg && !peg.dataset.watch && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    peg.dataset.watch = '1';
+    new IntersectionObserver(([e]) => { if (e.isIntersecting) peg.play().catch(() => {}); else peg.pause(); }, { threshold: 0.3 }).observe(peg);
+  }
   document.querySelectorAll('[data-i18n]').forEach(el => {
     const key = el.getAttribute('data-i18n');
     const val = translations[lang][key];
