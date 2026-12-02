@@ -44,6 +44,21 @@ const translations = {
     'studio.feature.om.desc': '경량화하거나 변환한 3D가 원본과 얼마나 같은지 숫자로 보여 주는 리포트입니다. 형상 점수와 판정, 부품 이름·계층이 남았는지, 가장 크게 달라진 곳까지 한 번에 담습니다.',
     'studio.feature.om.case': '공개 로봇 팔 SO-ARM100 STEP을 PM AutoTwin Studio로 60% 줄인 결과: 형상 점수 99.94(합격), 원본과 가장 큰 차이 0.09mm (사내 시험)',
     'studio.feature.om.link': 'PM OmniMetric 자세히 보기 →',
+    "tree.title": "같은 원본도, 어떻게 줄이느냐에 따라<br />결과가 갈립니다.",
+    "tree.c1.head": "원본 CAD",
+    "tree.c1.sub": "조립품 > 하위 조립품 > 부품",
+    "tree.c2.head": "일반 메시 파일(STL·OBJ)로 바꾸면",
+    "tree.c2.badge": "× 계층이 사라집니다",
+    "tree.c2.note": "STL은 한 덩어리, 이름도 없음. OBJ는 이름만 남고 부모 관계는 끊깁니다.",
+    "tree.c3.head": "PM AutoTwin Studio로 줄이면",
+    "tree.c3.badge": "✓ 이름·계층 100% 일치",
+    "tree.c3.note": "같은 트리를 살린 채 부품마다 가볍게 합니다.",
+    "tree.foot": "트리 이름은 이해를 돕는 예시입니다. 100%: 공개 SO-ARM100 로봇 팔 STEP 조립품(The Robot Studio, Apache-2.0), 60% 감축, PM AutoTwin Studio 웹 v0.9.4, 사내 시험 2026.11.",
+    "peg.title": "모양이 틀리면,<br />시뮬레이션 결과도 틀어집니다.",
+    "peg.desc": "같은 물리 시뮬레이션 설정(사내 시험)에서 PM AutoTwin 결과는 들어가고, 일반 줄이기 결과는 튕겨 나왔습니다. 구멍 둘레가 깎여 틈이 좁아졌기 때문입니다. 반복하면 차이는 성공률로 나타납니다.",
+    "peg.img": "/peg_ko.jpg",
+    "peg.alt": "원본·PM AutoTwin·일반 줄이기 결과로 같은 축-구멍 끼우기를 한 장면. 원본과 PM AutoTwin은 들어가고 일반 줄이기는 튕겨 나옴",
+    "peg.cond": "사내 시험 · R&D 제작 축-구멍 부품 · 같은 면 수(−85%) · Isaac Sim 4.5(PhysX)",
     'studio.desc': '최적화에서 끝나지 않습니다.<br />무거운 CAD·BIM을 <strong>최적화</strong>하고, 원본과 같은지 <strong>리포트로 확인</strong>하고,<br />변환한 파일을 팀이 검색하고 꺼내 쓰는 <strong>에셋 매니저</strong>까지 이어집니다.',
     'studio.pipe.1.title': '최적화',
     'studio.pipe.1.desc': '무거운 CAD·BIM을 가볍게',
@@ -267,6 +282,21 @@ const translations = {
     'studio.feature.om.desc': 'A report that shows, in numbers, how close your optimized or converted 3D is to the original: a shape score and verdict, whether part names and hierarchy survived, and where the shape changed most.',
     'studio.feature.om.case': 'One public robot-arm STEP (SO-ARM100) reduced 60% with PM AutoTwin Studio: shape score 99.94 (Pass), largest deviation 0.09 mm (internal test)',
     'studio.feature.om.link': 'Learn more about PM OmniMetric →',
+    "tree.title": "Same original, different results,<br />depending on how you reduce it.",
+    "tree.c1.head": "Original CAD",
+    "tree.c1.sub": "Assembly > Sub-assembly > Part",
+    "tree.c2.head": "Converted to a plain mesh file (STL·OBJ)",
+    "tree.c2.badge": "× The hierarchy is lost",
+    "tree.c2.note": "STL is one lump with no names. OBJ keeps names only; parent links are broken.",
+    "tree.c3.head": "Reduced with PM AutoTwin Studio",
+    "tree.c3.badge": "✓ Names and hierarchy 100% match",
+    "tree.c3.note": "Each part gets lighter while the same tree is kept.",
+    "tree.foot": "Tree names are illustrative. 100%: public SO-ARM100 robot arm STEP assembly (The Robot Studio, Apache-2.0), 60% reduction, PM AutoTwin Studio web v0.9.4, in-house test 2026.11.",
+    "peg.title": "Wrong shape,<br />wrong simulation result.",
+    "peg.desc": "In the same physics-simulation setup (in-house test), the PM AutoTwin result went in and the generic reduction popped out. The hole edge was shaved off, so the clearance got tighter. Across repeated runs the difference shows up in success rate.",
+    "peg.img": "/peg_en.jpg",
+    "peg.alt": "The same peg-in-hole insertion with the original, the PM AutoTwin result and a generic reduction. The original and PM AutoTwin go in; the generic reduction pops out",
+    "peg.cond": "In-house test · R&D-made peg-and-hole part · same face count (-85%) · Isaac Sim 4.5 (PhysX)",
     'studio.desc': 'It doesn\'t stop at optimization.<br /><strong>Optimize</strong> heavy CAD and BIM, <strong>check against the original</strong> with a report,<br />and keep going to an <strong>asset manager</strong> your team can search and reuse.',
     'studio.pipe.1.title': 'Optimize',
     'studio.pipe.1.desc': 'Make heavy CAD/BIM light',
@@ -490,6 +520,21 @@ const translations = {
     'studio.feature.om.desc': '軽量化・変換した3Dが原本とどれだけ近いかを数字で示すレポートです。形状スコアと判定、部品名・階層が残っているか、最も大きく変わった箇所までまとめて確認できます。',
     'studio.feature.om.case': '公開ロボットアームSO-ARM100のSTEPをPM AutoTwin Studioで60%削減した結果：形状スコア99.94（合格）、原本との最大差0.09mm（社内試験）',
     'studio.feature.om.link': 'PM OmniMetricを詳しく見る →',
+    "tree.title": "同じ原本でも、減らし方で<br />結果が分かれます。",
+    "tree.c1.head": "原本CAD",
+    "tree.c1.sub": "アセンブリ > サブアセンブリ > 部品",
+    "tree.c2.head": "一般的なメッシュファイル（STL・OBJ）に変換すると",
+    "tree.c2.badge": "× 階層が失われます",
+    "tree.c2.note": "STLはひとかたまりで名前もありません。OBJは名前だけ残り、親子関係は切れます。",
+    "tree.c3.head": "PM AutoTwin Studioで減らすと",
+    "tree.c3.badge": "✓ 名前・階層 100% 一致",
+    "tree.c3.note": "同じツリーを保ったまま、部品ごとに軽くします。",
+    "tree.foot": "ツリーの名前は説明のための例です。100%：公開 SO-ARM100 ロボットアーム STEP アセンブリ（The Robot Studio、Apache-2.0）、60% 削減、PM AutoTwin Studio Web v0.9.4、社内試験 2026.11。",
+    "peg.title": "形が違えば、<br />シミュレーション結果も狂います。",
+    "peg.desc": "同じ物理シミュレーション設定（社内試験）で、PM AutoTwin の結果は入り、一般的な削減の結果は弾き出されました。穴の縁が削れて、すき間が狭くなったためです。繰り返すと、違いは成功率に表れます。",
+    "peg.img": "/peg_en.jpg",
+    "peg.alt": "原本・PM AutoTwin・一般的な削減の結果で同じ軸と穴のはめ込みを行った場面。原本と PM AutoTwin は入り、一般的な削減は弾き出される",
+    "peg.cond": "社内試験 · R&D 製作の軸・穴部品 · 同じ面数（−85%）· Isaac Sim 4.5（PhysX）",
     'studio.desc': '最適化で終わりません。<br />重いCAD・BIMを<strong>最適化</strong>し、原本と同じかを<strong>レポートで確認</strong>し、<br />変換したファイルをチームで検索・再利用する<strong>アセットマネージャー</strong>までつながります。',
     'studio.pipe.1.title': '最適化',
     'studio.pipe.1.desc': '重いCAD・BIMを軽く',
@@ -708,6 +753,13 @@ export function setLang(lang) {
     ogDesc.setAttribute('content', translations[lang]['seo.og.description']);
   }
 
+  // 언어별 그림 (예: 펙 장면 한국어판/영문판)
+  document.querySelectorAll('[data-i18n-src]').forEach(el => {
+    const v = translations[lang][el.getAttribute('data-i18n-src')];
+    if (v) el.src = v;
+    const alt = translations[lang][el.getAttribute('data-i18n-alt')];
+    if (alt) el.alt = alt;
+  });
   document.querySelectorAll('[data-i18n]').forEach(el => {
     const key = el.getAttribute('data-i18n');
     const val = translations[lang][key];
