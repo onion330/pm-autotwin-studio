@@ -624,6 +624,62 @@
   <!-- ═══════════════════════════════════════════════════════════
        CORE TECH — 인터랙티브 히트맵 비교 + 실제 이미지
        ═══════════════════════════════════════════════════════════ -->
+  <!-- 소개서 v6 5장: 계층은 어떻게 살아남나 (2026-12-02) -->
+  <section id="tree" class="section v6tree">
+    <div class="container">
+      <div class="section__header" data-reveal>
+        <h2 class="section__title" data-i18n="tree.title" data-i18n-html>같은 원본도, 어떻게 줄이느냐에 따라<br />결과가 갈립니다.</h2>
+      </div>
+      <div class="v6tree__grid" data-reveal>
+        <div class="v6tree__card">
+          <p class="v6tree__head" data-i18n="tree.c1.head">원본 CAD</p>
+          <p class="v6tree__sub" data-i18n="tree.c1.sub">조립품 &gt; 하위 조립품 &gt; 부품</p>
+          <pre class="v6tree__list">Robot_Arm
+├ Base
+├ Body_1
+│ ├ Shoulder
+│ └ Motor
+└ Gripper</pre>
+        </div>
+        <div class="v6tree__card v6tree__card--bad">
+          <p class="v6tree__head" data-i18n="tree.c2.head">일반 메시 파일(STL·OBJ)로 바꾸면</p>
+          <p class="v6tree__badge v6tree__badge--bad" data-i18n="tree.c2.badge">× 계층이 사라집니다</p>
+          <pre class="v6tree__list">Mesh_001
+Mesh_002
+Mesh_003</pre>
+          <p class="v6tree__note" data-i18n="tree.c2.note">STL은 부품 이름과 계층을 담지 못하고, OBJ는 부품 이름은 남지만 조립 계층(부모·자식)은 끊깁니다.</p>
+        </div>
+        <div class="v6tree__card v6tree__card--good">
+          <p class="v6tree__head" data-i18n="tree.c3.head">PM AutoTwin Studio로 줄이면</p>
+          <p class="v6tree__badge v6tree__badge--good" data-i18n="tree.c3.badge">✓ 이름·계층 100% 일치</p>
+          <pre class="v6tree__list">Robot_Arm
+├ Base
+├ Body_1
+│ ├ Shoulder
+│ └ Motor
+└ Gripper</pre>
+          <p class="v6tree__note" data-i18n="tree.c3.note">같은 트리를 살린 채 부품마다 가볍게 합니다.</p>
+        </div>
+      </div>
+      <p class="v6__foot" data-i18n="tree.foot">트리 이름은 이해를 돕는 예시입니다. 100%: 공개 SO-ARM100 로봇 팔 STEP 조립품(The Robot Studio, Apache-2.0), 60% 감축, PM AutoTwin Studio 웹 v0.9.4, 사내 시험 2026.11.</p>
+    </div>
+  </section>
+
+  <!-- 소개서 v6 8장: 축-구멍(펙) 물리 시뮬레이션 장면 (숫자 기준표 2026-12-02 줄, 조건 줄 필수) -->
+  <section id="peg" class="section v6peg">
+    <div class="container">
+      <div class="section__header" data-reveal>
+        <h2 class="section__title" data-i18n="peg.title" data-i18n-html>모양이 틀리면,<br />시뮬레이션 결과도 틀어집니다.</h2>
+        <p class="section__desc" data-i18n="peg.desc">같은 물리 시뮬레이션 설정(사내 시험)에서 PM AutoTwin 결과는 들어가고, 일반 줄이기 결과는 튕겨 나왔습니다. 구멍 둘레가 깎여 틈이 좁아졌기 때문입니다. 반복하면 차이는 성공률로 나타납니다.</p>
+      </div>
+      <figure class="v6peg__fig" data-reveal>
+        <video class="v6peg__video" src="/peg_loop_ko.mp4" poster="/peg_poster_ko.jpg" data-i18n-src="peg.video" data-i18n-poster="peg.poster" data-i18n-aria="peg.alt" aria-label="원본·PM AutoTwin·일반 줄이기 결과로 같은 축-구멍 끼우기를 한 장면. 원본과 PM AutoTwin은 들어가고 일반 줄이기는 튕겨 나옴" muted loop playsinline preload="none" width="1280" height="720"></video>
+        <span class="v6peg__tag" data-i18n="peg.tag">실제 물리 시뮬레이션 녹화 · 10초 반복</span>
+        <figcaption class="v6__foot" data-i18n="peg.cond">사내 시험 · R&amp;D 제작 축-구멍 부품 · 같은 면 수(−85%) · Isaac Sim 4.5(PhysX)</figcaption>
+      </figure>
+    </div>
+  </section>
+
   <section id="precision" class="section precision">
     <div class="container">
       <div class="section__header" data-reveal>
