@@ -366,7 +366,7 @@ function sideHTML() {
     const keys = ['floor', 'rail', 'cushion', 'back', 'lumbar', 'head'];
     const rows = keys.map(k => { const a = meanIn(base, k, 12, 14.2), b = meanIn(run, k, 12, 14.2), c = meanIn(v2, k, 12, 14.2), d = c / b - 1; return `<tr${k === 'lumbar' ? ' class="sel"' : ''}><td>${PNAME[k]}</td><td class="n">${fmt(a)}</td><td class="n" style="${b > LIMIT ? 'color:#E0393E;font-weight:750' : ''}">${fmt(b)}</td><td class="n">${fmt(c)}</td><td class="n ${Math.abs(d) < 0.05 ? '' : d < 0 ? 'dn' : 'up'}">${Math.abs(d) < 0.05 ? '변화 없음' : pct(d)}</td></tr>`; }).join('');
     const dl = meanIn(v2, 'lumbar', 12, 14.2) / meanIn(run, 'lumbar', 12, 14.2) - 1, db = meanIn(v2, 'lumbar') / meanIn(base, 'lumbar') - 1;
-    return `<div class="card verdict good"><h3>4. 판정 · v1 → v2 <em>담당자 확인 전</em></h3>
+    return `<div class="card verdict good"><h3>4. 판단 도움 · v1 → v2 <em>담당자 확인 전</em></h3>
      <div class="headline"><div class="num">${pct(dl)}</div><div class="desc">허리 받침 진동<small>회생제동 구간 · v1 대비 v2</small></div></div>
      <ul class="rows"><li><span class="ic ok">✓</span><div>기준 안 — 기준 밖 <b>${v2.over.length}곳</b><small>v1은 ${run.over.length}곳이었음</small></div></li>
      <li><span class="ic ok">✓</span><div>양산 시트보다도 <b>${pct(db)}</b><small>전체 30초 평균 기준</small></div></li>
