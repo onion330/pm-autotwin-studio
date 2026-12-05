@@ -6,9 +6,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>PM AutoTwin Studio — 이미 가진 설계 데이터를, 시뮬레이션용으로.</title>
   <meta name="description"
-    content="무거운 CAD·대용량 IFC를 최적화하고 OpenUSD(Beta)로 바꿔 시뮬레이션과 디지털트윈에 쓸 수 있게 준비합니다." />
+    content="CAD·BIM을 시뮬레이션에 쓸 수 있게 바꾸고, 원본과 같은지 리포트로 확인해 드립니다. OpenUSD 출력(Beta)·물리 설정(Physics Setup, Beta) 지원." />
   <meta name="keywords"
-    content="PM AutoTwin, 3D 최적화, 디지털 트윈, GNN, 3D 자산 관리, POCKET MEMORY, 포켓메모리, digital twin, 3D optimization, mesh optimization" />
+    content="시뮬레이션용 3D 변환, CAD 시뮬레이션, 원본 대조 리포트, 디지털트윈, OpenUSD (Beta), PM AutoTwin, 포켓메모리, POCKET MEMORY, CAD to simulation, simulation-ready 3D, 3D validation report, 3D optimization" />
   <meta name="author" content="POCKET MEMORY Inc." />
   <meta name="robots" content="index, follow" />
   <meta name="google-site-verification" content="9Zh1elIgrhNMjeVp6TCMFUXkD0rcOqdXgGtYSnll0Ok" />
@@ -26,7 +26,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="PM AutoTwin Studio" />
   <meta property="og:title" content="PM AutoTwin Studio — 이미 가진 설계 데이터를, 시뮬레이션용으로." />
-  <meta property="og:description" content="무거운 CAD·대용량 IFC를 최적화하고 OpenUSD(Beta)로 바꿔 시뮬레이션과 디지털트윈에 쓸 수 있게 준비합니다." />
+  <meta property="og:description" content="CAD·BIM을 시뮬레이션에 쓸 수 있게 바꾸고, 원본과 같은지 리포트로 확인해 드립니다. OpenUSD 출력(Beta)·물리 설정(Physics Setup, Beta) 지원." />
   <meta property="og:url" content="https://studio.pmautotwin.com/" />
   <meta property="og:image" content="https://studio.pmautotwin.com/pmas.png" />
   <meta property="og:image:width" content="1200" />
@@ -39,7 +39,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="PM AutoTwin Studio — Your real CAD, prepped for simulation." />
   <meta name="twitter:description"
-    content="Optimize heavy CAD and large IFC files and convert them to OpenUSD (Beta) for simulation and digital twins." />
+    content="Turn CAD and BIM into simulation-ready 3D, with a report that shows it still matches the original. OpenUSD output (Beta)." />
   <meta name="twitter:image" content="https://studio.pmautotwin.com/pmas.png" />
 
   <!-- Favicon -->
@@ -55,7 +55,7 @@
       {
         "@type": "SoftwareApplication",
         "name": "PM AutoTwin Studio",
-        "description": "Optimize heavy CAD and large IFC files and convert them to OpenUSD (Beta) for simulation and digital twins.",
+        "description": "Turn CAD and BIM into simulation-ready 3D, with a report that shows it still matches the original. OpenUSD output (Beta).",
         "url": "https://studio.pmautotwin.com",
         "applicationCategory": "BusinessApplication",
         "operatingSystem": "Web, SaaS, On-Premise, API",
@@ -73,7 +73,7 @@
         "author": { "@id": "https://www.pocketmemory.co.kr/#organization" },
         "publisher": { "@id": "https://www.pocketmemory.co.kr/#organization" },
         "featureList": [
-          "Heavy CAD and large IFC optimization",
+          "CAD·BIM to simulation-ready 3D",
           "OpenUSD (Beta) conversion",
           "Original vs. result comparison on one screen",
           "Multi-language Support (KO/EN/JA)",
@@ -99,9 +99,9 @@
           "https://github.com/onion330/pm-autotwin-studio"
         ],
         "logo": "https://studio.pmautotwin.com/pmas.png",
-        "description": "South Korean deep-tech company specializing in 3D digital twin optimization. IEEE P3079.5/6 PAR submission in preparation.",
+        "description": "South Korean deep-tech company that makes design data usable in simulation and proves it still matches the original. IEEE P3079.5/6 PAR submission in preparation.",
         "foundingCountry": "KR",
-        "knowsAbout": ["Digital Twin", "3D Optimization", "OpenUSD", "CAD", "Mesh Processing"],
+        "knowsAbout": ["Digital Twin", "Simulation-ready 3D", "3D validation", "OpenUSD", "CAD", "Mesh Processing"],
         "award": [
           "2025 Korea Ministry of Science & ICT Minister's Award (World Smart City Expo 2025)"
         ]
@@ -170,7 +170,7 @@
   <section id="hero" class="hero">
     <canvas id="hero-canvas" class="hero__canvas"></canvas>
 
-    <!-- Glowing optimization ring -->
+    <!-- Glowing ring -->
     <div class="hero__ring" id="heroRing">
       <div class="hero__ring-glow"></div>
     </div>
@@ -181,7 +181,7 @@
 
       <!-- 스캔라인 위 = 지나간 자리, 가벼운 결과 (숫자는 화면 속 데모 엔진 파일에서 직접 잰 값, 대표님 11/7 공개 허락) -->
       <div class="hero__scan-info hero__scan-info--top" id="scanInfoTop">
-        <div class="hero__scan-info-tag hero__scan-info-tag--cyan">OPTIMIZED · LIGHT</div>
+        <div class="hero__scan-info-tag hero__scan-info-tag--cyan">SIMULATION READY</div>
         <div class="hero__scan-stats">
           <span class="hero__scan-stat"><strong>42,034</strong> vertices</span>
           <span class="hero__scan-stat"><strong>21,617</strong> polygons</span>
@@ -194,7 +194,7 @@
         <span class="hero__scan-badge-diamond" aria-hidden="true"><span></span></span>
         <div class="hero__scan-badge-detail">
           <span class="hero__scan-badge-name">PM AutoTwin Studio</span>
-          <span class="hero__scan-badge-label">OPTIMIZING · STRUCTURE KEPT</span>
+          <span class="hero__scan-badge-label">STRUCTURE · NAMES KEPT</span>
         </div>
       </div>
 
@@ -223,7 +223,7 @@
       </div>
       <h1 class="hero__title hero__title--one" data-i18n="hero.title" data-i18n-html>이미 가진 설계 데이터를, 시뮬레이션용으로.</h1>
       <p class="hero__lead" data-i18n="hero.lead" data-i18n-html>CAD·BIM을 시뮬레이션에 쓸 수 있게 바꾸고, 원본과 같은지 리포트로 확인해 드립니다.</p>
-      <p class="hero__why" data-i18n="hero.why">무거운 CAD를 최적화하고 OpenUSD(Beta)로 바꿉니다. IFC 입력은 Beta입니다. 리포트는 요청 시 발행합니다.</p>
+      <p class="hero__why" data-i18n="hero.why">CAD·BIM을 시뮬레이션에 쓸 수 있게 바꾸고, 원본과 같은지 리포트로 확인해 드립니다. (OpenUSD 출력·IFC 입력 Beta)</p>
 
       <div class="hero__cta-group">
         <a href="https://studio-workspace.pmautotwin.com/" target="_blank" rel="noopener noreferrer"
@@ -267,10 +267,8 @@
           <span class="studio__badge-new">NEW</span>
           <span class="studio__badge-name" data-i18n="studio.badge.name">AutoTwin Studio</span>
         </div>
-        <h2 class="section__title studio__title" data-i18n="studio.title" data-i18n-html>
-          최적화를 넘어,<br />3D 자산을 쌓는 곳으로.<br /><em>'PM 오토트윈 스튜디오'</em>의 탄생
-        </h2>
-        <p class="section__desc studio__desc" data-i18n="studio.desc" data-i18n-html>최적화에서 끝나지 않습니다.<br />무거운 CAD·BIM을 <strong>최적화</strong>하고, 원본과 같은지 <strong>리포트로 확인</strong>하고,<br />변환한 파일을 팀이 검색하고 꺼내 쓰는 <strong>에셋 매니저</strong>까지 이어집니다.</p>
+        <h2 class="section__title studio__title" data-i18n="studio.title" data-i18n-html>바꾸고, 확인하고, 쌓는 곳.<br /><em>'PM 오토트윈 스튜디오'</em></h2>
+        <p class="section__desc studio__desc" data-i18n="studio.desc" data-i18n-html>CAD·BIM을 시뮬레이션에 쓸 수 있게 <strong>바꾸고</strong>, 원본과 같은지 <strong>리포트로 확인</strong>하고,<br />결과를 팀의 자산으로 쌓습니다.</p>
       </div>
 
       <!-- DEMO VIDEO (Studio 내부) -->
@@ -315,8 +313,8 @@
             </svg>
           </div>
           <span class="studio__pipe-num">01</span>
-          <h4 class="studio__pipe-title" data-i18n="studio.pipe.1.title">최적화</h4>
-          <p class="studio__pipe-desc" data-i18n="studio.pipe.1.desc">무거운 CAD·BIM을 가볍게</p>
+          <h4 class="studio__pipe-title" data-i18n="studio.pipe.1.title">변환</h4>
+          <p class="studio__pipe-desc" data-i18n="studio.pipe.1.desc">시뮬레이션용 3D · 물리 설정(Physics Setup, Beta)(화면: 물리 태그)</p>
         </div>
         <div class="studio__pipe-arrow">
           <svg width="40" height="16" viewBox="0 0 40 16">
@@ -332,7 +330,7 @@
             </svg>
           </div>
           <span class="studio__pipe-num">02</span>
-          <h4 class="studio__pipe-title" data-i18n="studio.pipe.2.title">원형 보존 검증</h4>
+          <h4 class="studio__pipe-title" data-i18n="studio.pipe.2.title">원본 대조 리포트</h4>
           <p class="studio__pipe-desc" data-i18n="studio.pipe.2.desc">PM OmniMetric 리포트 (오픈 예정)</p>
         </div>
         <div class="studio__pipe-arrow">
@@ -360,7 +358,7 @@
       <div class="studio__features" data-reveal>
 
         <!-- AI 3D Generation -->
-        <!-- 3D Optimization (Before/After Slider) -->
+        <!-- Before/After Slider -->
         <div class="studio__feature-card studio__feature-card--opt">
           <div class="studio__feature-visual studio__feature-visual--slider">
             <div class="ba-slider" id="baSlider">
@@ -370,9 +368,8 @@
                   (Original)</span>
               </div>
               <div class="ba-slider__after">
-                <img src="/af_01.jpg" alt="After — 최적화된 3D 모델" class="ba-slider__img" draggable="false" />
-                <span class="ba-slider__label ba-slider__label--after" data-i18n="studio.opt.label.after">AFTER
-                  (Optimized)</span>
+                <img src="/af_01.jpg" alt="After — 시뮬레이션용으로 바꾼 3D (Converted)" class="ba-slider__img" draggable="false" />
+                <span class="ba-slider__label ba-slider__label--after" data-i18n="studio.opt.label.after">AFTER (Converted)</span>
               </div>
               <div class="ba-slider__handle" id="baSliderHandle">
                 <div class="ba-slider__handle-line"></div>
@@ -387,18 +384,16 @@
             </div>
           </div>
           <div class="studio__feature-content">
-            <span class="studio__feature-tag studio__feature-tag--green" data-i18n="studio.feature.opt.tag">VERTEX-GNN
-              OPTIMIZATION<sup>*</sup></span>
+            <span class="studio__feature-tag studio__feature-tag--green" data-i18n="studio.feature.opt.tag">STRUCTURE-AWARE CONVERSION</span>
             <h3 class="studio__feature-title" data-i18n="studio.feature.opt.title" data-i18n-html>큰 파일도 나누지 않고<br />한 번에 엽니다.</h3>
-            <p class="studio__feature-desc" data-i18n="studio.feature.opt.desc" data-i18n-html>큰 파일도 나누지 않고 한 번에 열어, 파일 안의 여러 메시를 동시에 최적화합니다.</p>
+            <p class="studio__feature-desc" data-i18n="studio.feature.opt.desc" data-i18n-html>큰 파일도 나누지 않고 한 번에 열어, 부품 이름·계층은 살려서 가볍게 바꿉니다.</p>
             <ul class="studio__feature-list">
               <li data-i18n="studio.feature.opt.format">PLY<sup>*PLY</sup> · USD · STP · STL · GLB · FBX 등 6종 포맷 임포트 및
                 크로스 변환 지원</li>
               <li data-i18n="studio.feature.opt.metadata">계층 구조·태그·재질 등 메타데이터를 가능한 한 유지하도록 처리합니다</li>
             </ul>
             <p class="studio__footnote" style="font-size:0.78em;opacity:0.65;margin-top:1rem;line-height:1.5">
-              <span data-i18n="studio.feature.opt.footnote.gnn">* Vertex-GNN: 사전학습 신경망이 아닌, 그래프 신경망(GNN) 방법론에서 착안해 독자
-                개발한 최적화 엔진입니다.</span><br />
+              <span data-i18n="studio.feature.opt.footnote.gnn">* Vertex-GNN: 사전학습 신경망이 아닌, 그래프 신경망(GNN) 방법론에서 착안해 독자 개발한 변환 엔진입니다.</span><br />
               <span data-i18n="studio.feature.opt.footnote.ply">*PLY 포맷 변환 기능은 연구개발 중입니다.</span>
             </p>
           </div>
@@ -419,7 +414,7 @@
           <div class="studio__feature-content">
             <span class="studio__feature-tag studio__feature-tag--green" data-i18n="studio.feature.om.tag">PM OMNIMETRIC · 원형 보존 리포트</span>
             <h3 class="studio__feature-title" data-i18n="studio.feature.om.title" data-i18n-html>가볍게 만들었다면,<br />원본과 같은지 리포트로 확인하세요.</h3>
-            <p class="studio__feature-desc" data-i18n="studio.feature.om.desc">경량화하거나 변환한 3D가 원본과 얼마나 같은지 숫자로 보여 주는 리포트입니다. 형상 점수와 판정, 부품 이름·계층이 남았는지, 가장 크게 달라진 곳까지 한 번에 담습니다.</p>
+            <p class="studio__feature-desc" data-i18n="studio.feature.om.desc">변환한 3D가 원본과 얼마나 같은지 숫자로 보여 주는 리포트입니다. 형상 점수와 판정, 부품 이름·계층이 남았는지, 가장 크게 달라진 곳까지 한 번에 담습니다.</p>
             <ul class="studio__feature-list">
               <li data-i18n="studio.feature.om.case">공개 로봇 팔 SO-ARM100 STEP을 PM AutoTwin Studio로 60% 줄인 결과: 형상 점수 99.94(합격), 원본과 가장 큰 차이 0.09mm (사내 시험)</li>
             </ul>
@@ -434,13 +429,13 @@
               style="color:var(--cyan); border-color:var(--cyan);" data-i18n="studio.feature.usd.tag">OPENUSD
               PIPELINE</span>
             <h3 class="studio__feature-title" data-i18n="studio.feature.usd.title" data-i18n-html>CAD에서 OpenUSD(Beta)까지,<br />하나의 흐름으로 연결합니다.</h3>
-            <p class="studio__feature-desc" data-i18n="studio.feature.usd.desc" data-i18n-html>무거운 설계 CAD 파일을 시뮬레이션에 맞춰 경량화하고 OpenUSD(Beta)로 변환하는 전처리를 하나의 흐름으로 묶었습니다.</p>
+            <p class="studio__feature-desc" data-i18n="studio.feature.usd.desc" data-i18n-html>설계 CAD를 시뮬레이션에 쓸 수 있게 OpenUSD(Beta)로 바꾸는 과정을 하나의 흐름으로 묶었습니다.</p>
 
             <div class="usd-metrics-grid"
               style="display:grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 1.5rem 0;">
               <div class="usd-metric-box"
                 style="background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08); padding:10px; border-radius:6px;">
-                <div style="font-size:0.75rem; opacity:0.6;">Gearbox Optimization (STEP)</div>
+                <div style="font-size:0.75rem; opacity:0.6;">Gearbox → OpenUSD (STEP)</div>
                 <div style="font-size:0.85rem; font-weight:600; color:var(--cyan); margin-top:4px;"
                   data-i18n="studio.feature.usd.metric.poly">Polygons: 831,790 → 236,654 (-72%)</div>
               </div>
@@ -465,7 +460,7 @@
             </div>
 
             <ul class="studio__feature-list">
-              <li data-i18n="studio.feature.usd.list1">STEP · FBX · OBJ · GLB를 최적화하면서 OpenUSD(Beta)로 출력</li>
+              <li data-i18n="studio.feature.usd.list1">STEP · FBX · OBJ · GLB를 OpenUSD(Beta)로 출력</li>
               <li data-i18n="studio.feature.usd.list2">서브어셈블리와 파트 이름을 가능한 한 유지하도록 처리</li>
             </ul>
             <p class="studio__footnote" style="font-size:0.78em;opacity:0.65;margin-top:1rem;line-height:1.5">
@@ -473,7 +468,7 @@
             </p>
           </div>
           <div class="studio__feature-visual studio__feature-visual--ply studio__feature-visual--usd">
-            <img src="/openusd_1.gif" alt="OpenUSD Pipeline Optimization" class="studio__feature-img" loading="lazy" />
+            <img src="/openusd_1.gif" alt="CAD to OpenUSD pipeline" class="studio__feature-img" loading="lazy" />
             <div class="ply-overlay">
               <div class="ply-overlay__badge">
                 <span class="ply-overlay__icon">⚡</span>
@@ -486,7 +481,7 @@
         <!-- PLY Scan Data Gateway -->
         <div class="studio__feature-card studio__feature-card--ply">
           <div class="studio__feature-visual studio__feature-visual--ply">
-            <img src="/ply1.png" alt="PLY 스캔 데이터 최적화" class="studio__feature-img" loading="lazy" />
+            <img src="/ply1.png" alt="PLY 스캔 데이터 정리" class="studio__feature-img" loading="lazy" />
             <div class="ply-overlay">
               <div class="ply-overlay__badge">
                 <span class="ply-overlay__icon">⚡</span>
@@ -508,7 +503,7 @@
               <div class="ply-gauge__track">
                 <div class="ply-gauge__fill" data-width="90"></div>
                 <div class="ply-gauge__marker" style="left:10%">
-                  <span>Optimized</span>
+                  <span>Cleaned</span>
                 </div>
               </div>
               <div class="ply-gauge__stats">
@@ -517,7 +512,7 @@
                   <span class="ply-gauge__stat-value ply-gauge__stat-value--dim">~30 GB</span>
                 </div>
                 <div class="ply-gauge__stat">
-                  <span class="ply-gauge__stat-label">Optimized</span>
+                  <span class="ply-gauge__stat-label">Cleaned</span>
                   <span class="ply-gauge__stat-value ply-gauge__stat-value--glow">~3 GB</span>
                 </div>
               </div>
@@ -539,7 +534,7 @@
             </p>
             <ul class="studio__feature-list">
               <li data-i18n="studio.feature.mgr.list1">End-to-End 자산 운영 · PM Hub 중앙 관리</li>
-              <li data-i18n="studio.feature.mgr.list2">최적화 이력·실시간 피드백·보안 공유 링크로 B2B 협업 극대화</li>
+              <li data-i18n="studio.feature.mgr.list2">변환 이력·의견·보안 공유 링크로 팀이 같은 3D를 봅니다</li>
               <li data-i18n="studio.feature.mgr.list3">설치 없이 브라우저에서 3D 모델 즉시 확인·검토</li>
             </ul>
           </div>
@@ -561,12 +556,8 @@
 
       <!-- Header -->
       <div class="section__header" data-reveal>
-        <h2 class="section__title pain__title" data-i18n="pain.title" data-i18n-html>
-          3D 최적화는 디지털트윈 자산화의<br />숨은 <em class="em-red">병목</em>입니다.
-        </h2>
-        <p class="section__desc" data-i18n="pain.desc" data-i18n-html>
-          반복 작업과 검증이 일정과 비용을 잠식합니다. 그래서 <strong>자동화</strong>가 필요합니다.
-        </p>
+        <h2 class="section__title pain__title" data-i18n="pain.title" data-i18n-html>설계 CAD는 그대로 시뮬레이션에 넣으면<br />잘 <em class="em-red">안 돌아갑니다</em>.</h2>
+        <p class="section__desc" data-i18n="pain.desc" data-i18n-html>다시 만드는 데 시간이 들고, 다시 만든 3D가 원본과 같은지 확인하기 어렵습니다.</p>
       </div>
 
 
@@ -592,22 +583,19 @@
         *1 Siemens Tech-Clarity
         &nbsp;/&nbsp; *2 McKinsey &amp; Company</p>
 
-      <p class="pain__note" data-reveal data-i18n="pain.note">수동 최적화는 복잡한 자산의 경우 수시간에서 수일 소요 ⓘ</p>
 
       <!-- Solution Punchline -->
-      <h3 class="pain__solution" data-reveal data-i18n="pain.solution" data-i18n-html>
-        오토트윈 스튜디오는 이 반복 최적화를<br /><em>'원클릭 워크플로우'</em>로 줄입니다.
-      </h3>
+      <h3 class="pain__solution" data-reveal data-i18n="pain.solution" data-i18n-html>오토트윈 스튜디오는 바꾸고, 원본과 같은지 리포트로 확인하는 데까지<br /><em>한 흐름</em>으로 합니다.</h3>
 
       <!-- Benefit Cards -->
       <div class="pain__benefits" data-reveal>
         <div class="pain__benefit-card">
           <span class="pain__benefit-tag pain__benefit-tag--cyan" data-i18n="pain.benefit.1.tag">TIME-TO-VALUE</span>
           <h4 class="pain__benefit-title" data-i18n="pain.benefit.1.title">올리고, 줄이고, 비교까지 한 화면에서</h4>
-          <p class="pain__benefit-desc" data-i18n="pain.benefit.1.desc" data-i18n-html>파일을 끌어 놓고 최적화한 뒤 원본과 결과를 나란히 비교합니다.</p>
+          <p class="pain__benefit-desc" data-i18n="pain.benefit.1.desc" data-i18n-html>파일을 끌어 놓고 바꾼 뒤 원본과 결과를 나란히 비교합니다.</p>
         </div>
         <div class="pain__benefit-card">
-          <span class="pain__benefit-tag pain__benefit-tag--green" data-i18n="pain.benefit.2.tag">ZERO-TOUCH</span>
+          <span class="pain__benefit-tag pain__benefit-tag--green" data-i18n="pain.benefit.2.tag">ONE FLOW</span>
           <h4 class="pain__benefit-title" data-i18n="pain.benefit.2.title">복잡한 설정 없이 시작</h4>
           <p class="pain__benefit-desc" data-i18n="pain.benefit.2.desc">처음에는 추천값 그대로 실행하고, 결과를 보며 옵션을 조정합니다.</p>
         </div>
@@ -887,13 +875,7 @@ Mesh_003</pre>
         <h2 class="section__title" data-i18n="trust.title" data-i18n-html>
           글로벌 3D의 잣대,<br />오토트윈이 품질의<br /><em>기준</em>을 제안합니다.
         </h2>
-        <p class="section__desc" data-i18n="trust.desc" data-i18n-html>
-          어떤 3D가 진짜 '잘 만들어진' 데이터인지 헷갈리셨나요?<br /><br />
-          오토트윈은 국제표준화기구 IEEE에 <strong>3D 품질 측정 및 최적화 표준(P3079.5/6) 제안을 준비하고 있습니다.</strong><br />
-          아직 아무도 정의하지 않은 3D 품질의 기준,<br />
-          그 첫 제안자가 되기 위한 과정입니다.<br /><br />
-          전 세계가 주목하는 차세대 표준 프로젝트에 귀사의 데이터를 맡기세요.
-        </p>
+        <p class="section__desc" data-i18n="trust.desc" data-i18n-html>어떤 3D가 진짜 '잘 만들어진' 데이터인지 헷갈리셨나요?<br /><br />오토트윈은 <strong>3D가 원본과 같은지 재는 방법을 국제 표준으로 제안하려 준비하고 있습니다</strong>(IEEE P3079.5/6 PAR 준비 중).<br />아직 아무도 정의하지 않은 3D 품질의 기준,<br />그 첫 제안자가 되기 위한 과정입니다.<br /><br />전 세계가 주목하는 차세대 표준 프로젝트에 귀사의 데이터를 맡기세요.</p>
       </div>
       <!-- IEEE Card (centered) -->
       <div class="trust__ieee-center" data-reveal>
@@ -1044,7 +1026,7 @@ Mesh_003</pre>
             <img class="nav__logo-mark" src="/brand/studio_16.svg" alt="" width="30" height="30" />
             <span>PM AutoTwin <span class="footer__logo-accent">Studio</span></span>
           </div>
-          <p class="footer__tagline" data-i18n="footer.tagline">Automated 3D Optimization for the Future.</p>
+          <p class="footer__tagline" data-i18n="footer.tagline">Design data you can trust in simulation.</p>
           <div class="footer__contact-info">
             <p>Email: <a href="mailto:contact@pmautotwin.com">contact@pmautotwin.com</a></p>
             <p data-i18n="footer.tel">Tel: 02-2088-1855</p>
