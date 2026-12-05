@@ -336,7 +336,7 @@ footer{
       <ul class="steps">
         <li><span><span class="lbl">Verdict</span> — Pass · Review · Fail</span></li>
         <li><span><span class="lbl">Shape fidelity score · Structure &amp; information</span> — how well the original shape, information and structure are kept.</span></li>
-        <li><span><span class="lbl">Shape error — max (vs. part size) and mean</span> — the largest and the average change in shape.</span></li>
+        <li><span><span class="lbl">Max shape error (vs. part size) · Mean shape error</span> — the largest and the average change in shape.</span></li>
         <li><span><span class="lbl">Hole changes</span> — holes that were closed and holes that are new.</span></li>
       </ul>
       <p>Download the report as PDF (Korean or English) and share it with customers or colleagues.</p>
@@ -434,7 +434,7 @@ footer{
     <section class="step" id="editor">
       <div class="step-num">STEP 8 &middot; BETA</div>
       <h2>Editor (Beta) — Links, Joints and Physics Values</h2>
-      <p>In PM Editor (Beta) you group parts into links, set joints and physics values, and save the result to Hub. The editor is available on the <b>Pro plan or higher</b>.</p>
+      <p>In PM Editor (Beta) you group parts into links, set joints and physics values, and save the result to Hub.</p>
       <h3>1. Open from Hub · Save to Studio</h3>
       <ul class="steps">
         <li><span><span class="lbl">Open in Editor</span> — On a Hub asset, click <b>[Open in Editor]</b> — PM Editor (Beta) opens that asset.</span></li>
@@ -541,10 +541,10 @@ footer{
           <li>Sample model in the figures: SO-ARM100 (open source, Apache-2.0).</li>
         </ul>
       </div>
-      <h3>5. Corrected mass · Simulation-ready package (Beta)</h3>
+      <h3>5. Corrected mass · Folder-structure package (zip, Beta)</h3>
       <ul class="steps">
         <li><span><span class="lbl">Volume and mass</span> — Part volume and mass in physics tagging are corrected, mirrored parts included.</span></li>
-        <li><span><span class="lbl">Export as a package (zip)</span> — Turn on the folder-structure package (zip, Beta) option at the bottom to get the result as a simulation-ready zip package. Fill in name, category and license. OpenUSD output is Beta.</span></li>
+        <li><span><span class="lbl">Export as a package (zip)</span> — Turn on the folder-structure package (zip, Beta) option at the bottom to get the result as a folder-structure zip package. Fill in name, category and license. OpenUSD output is Beta.</span></li>
       </ul>
       <h3>6. Values show as you type — Color view (PM PHYS MODE)</h3>
       <p>The color view button at the top left of the 3D view is one four-way switch: <b>Mass · Material · Collider fit · Off</b>. Mass is on when you open a file.</p>
@@ -567,7 +567,7 @@ footer{
         <li><span><span class="lbl">Collider overlay</span> — The collision shape of the selected parts (convexHull, boundingCube, boundingSphere, …) is drawn semi-transparent over the part and follows the Collision field as you change it. Colliders much larger than the real volume turn orange. The overlay is a guide and can differ slightly from the shape the simulator builds.</span></li>
         <li><span><span class="lbl">Paint to select (B)</span> — Drag in 3D to add the parts under the brush circle, Alt+drag to remove ([ ] brush size, right-drag to rotate, Esc to finish). Use [Apply material to selection] in the table on the painted parts.</span></li>
       </ul>
-      <p>Turning the view on or off does not change the exported USD; structure and properties are kept.</p>
+      <p>Turning the view on or off does not change the exported OpenUSD (Beta) file; structure and properties are kept.</p>
     </section>
 
     <section class="step" id="s9">
@@ -655,7 +655,7 @@ footer{
       <h3>v0.10.1 (2026-12-03)</h3>
       <p>Physics tag page — [Mass view]: shade, center of mass and total mass update as you type, unit check, collider overlay. Editor — physics view (mass · collider · joint range), Physics-tab fields turn on the matching view and show values live (range preview, can-it-hold bar, stiffness/damping response; reference calculation), pivot (center · bottom · origin), [Drop to floor], scale in %, dark-theme checkboxes and scrollbars, range fields keep the cursor on Tab. Editor work is kept per model — [Continue / Start fresh]; [Supported formats] on the start screen and steps to convert binary USD; plain-language notices for files that will not open; undo hint for clearing measurements. Brush select (B; box select moves to Shift+B); physics view adds material colors, collider fit and joint stiffness shading. Reduced GLB files are smaller (no value loss).</p>
       <h3>v0.9.6 – v0.9.8</h3>
-      <p>PM OmniMetric report in the results panel (PDF in Korean or English). Editor (Beta) — Open in Editor from Hub, Save to Studio. Physics tags — corrected volume and mass, simulation-ready package (zip, Beta).</p>
+      <p>PM OmniMetric report in the results panel (PDF in Korean or English). Editor (Beta) — Open in Editor from Hub, Save to Studio. Physics tags — corrected volume and mass, folder-structure package (zip, Beta).</p>
     </section>
 
     <footer>
