@@ -672,118 +672,20 @@ Mesh_003</pre>
     <div class="container">
       <div class="section__header" data-reveal>
         <span class="section__eyebrow" data-i18n="precision.eyebrow">PM OMNIMETRIC</span>
-        <h2 class="section__title" data-i18n="precision.title" data-i18n-html>
-          같은 최적화율, 우리는<br /><em>원형</em>을 지킵니다.
-        </h2>
-        <p class="section__desc" data-i18n="precision.desc" data-i18n-html>
-          같은 60% 경량화를 해도 결과는 다릅니다.<br />
-          PM AutoTwin은 <strong>97.64/100</strong>, 글로벌 리딩 툴은 <strong>80.98/100</strong>.<br />
-          자체 검증 툴 <strong>'PM OmniMetric'</strong>이 변환 전후의 원형보존율을<br />
-          소수점까지 정량 측정합니다.
-        </p>
+        <h2 class="section__title" data-i18n="precision.title" data-i18n-html>겉은 같아도<br />시뮬레이션 결과는 <em>다를 수 있습니다</em>.</h2>
+        <p class="section__desc" data-i18n="precision.desc" data-i18n-html>그래서 원본과 같은지 리포트로 확인합니다. 형상·부품 이름·계층을 원본과 대조합니다.</p>
       </div>
 
-      <!-- pmo.png 이미지 + 오버레이 점수 -->
+      <!-- 12/5 개편: 다른 도구와의 비교 수치 칸을 빼고 PM OmniMetric 실제 리포트 화면으로(R&D 캡처) -->
       <div class="precision__visual" data-reveal>
-        <div class="precision__image-wrap">
-          <img src="/omi.jpg" alt="글로벌 리딩 툴 vs PM AutoTwin 형상 오차 히트맵" class="precision__image" loading="lazy" />
-          <div class="precision__image-overlay">
-            <span class="precision__image-tag precision__image-tag--left" data-i18n="precision.competitor.label">글로벌 리딩
-              툴</span>
-            <span class="precision__image-tag precision__image-tag--right">PM AutoTwin</span>
-          </div>
+        <div class="precision__image-wrap" style="max-width:880px;">
+          <picture>
+            <source srcset="/omnimetric/report_summary.webp" type="image/webp" />
+            <img src="/omnimetric/report_summary.jpg" width="1100" height="775" alt="PM OmniMetric 리포트 요약 — 형상·부품 수·정보 보존 항목별 판정" data-i18n-src="precision.report.src" data-i18n-alt="precision.report.alt" class="precision__image" loading="lazy" decoding="async" />
+          </picture>
         </div>
-        <!-- 이미지 아래 총점 오버레이 -->
-        <div class="precision__score-row" data-reveal>
-          <div class="precision__score-pill precision__score-pill--bad">
-            <span class="precision__sp-label" data-i18n="precision.score.competitor">글로벌 리딩 툴 원형보존 점수</span>
-            <span class="precision__sp-num" data-count-decimal="80.98">0</span>
-          </div>
-          <div class="precision__score-pill precision__score-pill--good">
-            <span class="precision__sp-label" data-i18n="precision.score.pm">PM AutoTwin 원형보존 점수</span>
-            <span class="precision__sp-num" data-count-decimal="97.64">0</span>
-          </div>
-        </div>
+        <p style="text-align:center;font-size:0.78rem;opacity:0.55;margin-top:1rem;" data-i18n="precision.report.caption">PM OmniMetric 리포트 실제 화면(요약 부분)</p>
       </div>
-
-      <!-- KPI 비교 카드 3개 — PM OmniMetric 리포트(2026-06-17) 기준 -->
-      <div class="precision__kpis" data-reveal>
-        <div class="precision__kpi-card precision__kpi-card--highlight">
-          <span class="precision__kpi-icon">🏆</span>
-          <div class="precision__kpi-title" data-i18n="precision.kpi1.title">원형보존 종합점수 (Fidelity Score)</div>
-          <div class="precision__kpi-compare">
-            <div class="precision__kpi-row">
-              <span class="precision__kpi-who precision__kpi-who--us">PM</span>
-              <div class="precision__kpi-bar-track">
-                <div class="precision__bar-fill precision__bar-fill--good" data-width="97"><span>97.64</span></div>
-              </div>
-            </div>
-            <div class="precision__kpi-row">
-              <span class="precision__kpi-who precision__kpi-who--them" data-i18n="precision.competitor.label">글로벌 리딩
-                툴</span>
-              <div class="precision__kpi-bar-track">
-                <div class="precision__bar-fill precision__bar-fill--bad" data-width="80"><span>80.98</span></div>
-              </div>
-            </div>
-          </div>
-          <div class="precision__kpi-badge" data-i18n="precision.kpi1.badge">+16.66점 우수</div>
-        </div>
-
-        <div class="precision__kpi-card precision__kpi-card--highlight">
-          <span class="precision__kpi-icon">🎨</span>
-          <div class="precision__kpi-title" data-i18n="precision.kpi2.title">텍스처 보존율 (Texture Visual Score)</div>
-          <div class="precision__kpi-compare">
-            <div class="precision__kpi-row">
-              <span class="precision__kpi-who precision__kpi-who--us">PM</span>
-              <div class="precision__kpi-bar-track">
-                <div class="precision__bar-fill precision__bar-fill--good" data-width="99"><span>99.04%</span></div>
-              </div>
-            </div>
-            <div class="precision__kpi-row">
-              <span class="precision__kpi-who precision__kpi-who--them" data-i18n="precision.competitor.label">글로벌 리딩
-                툴</span>
-              <div class="precision__kpi-bar-track">
-                <div class="precision__bar-fill precision__bar-fill--bad" data-width="53"><span>53.75%</span></div>
-              </div>
-            </div>
-          </div>
-          <div class="precision__kpi-badge precision__kpi-badge--green" data-i18n="precision.kpi2.badge">+45.29%p 우수
-          </div>
-        </div>
-
-        <div class="precision__kpi-card precision__kpi-card--highlight">
-          <span class="precision__kpi-icon">🛡️</span>
-          <div class="precision__kpi-title" data-i18n="precision.kpi3.title">구조 무결성 (PNWE — Non-Watertight)</div>
-          <div class="precision__kpi-compare">
-            <div class="precision__kpi-row">
-              <span class="precision__kpi-who precision__kpi-who--us">PM</span>
-              <div class="precision__kpi-bar-track">
-                <div class="precision__bar-fill precision__bar-fill--good" data-width="1"><span>0.03%</span></div>
-              </div>
-            </div>
-            <div class="precision__kpi-row">
-              <span class="precision__kpi-who precision__kpi-who--them" data-i18n="precision.competitor.label">글로벌 리딩
-                툴</span>
-              <div class="precision__kpi-bar-track">
-                <div class="precision__bar-fill precision__bar-fill--bad" data-width="93"><span>30.95%</span></div>
-              </div>
-            </div>
-          </div>
-          <div class="precision__kpi-badge" data-i18n="precision.kpi3.badge">1,031× 안전</div>
-        </div>
-      </div>
-
-      <!-- 공통 각주 -->
-      <p style="text-align:center;font-size:0.78rem;opacity:0.55;margin-top:1.5rem;" data-i18n="precision.disclaimer"
-        data-i18n-html>
-        *동일 60% 최적화 조건, PM OmniMetric 분석 리포트(2026.06.17) 기준
-      </p>
-
-      <!-- 섹션 하단 강조 -->
-      <div class="precision__bottom-highlight" data-reveal>
-        <span class="precision__bottom-badge" data-i18n="precision.bottom.badge">🏅 원형 보존 점수</span>
-      </div>
-
     </div>
   </section>
 
